@@ -6,6 +6,7 @@ environment variable (same schema as endpoints.json); falls back to a
 single public HTTP check. Results are cached for 120 seconds.
 """
 import html, json, os, threading, time
+from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import api_check
@@ -68,7 +69,11 @@ def render_page():
                       f"avg {lat['avg']:.2f}s, median {lat['median']:.2f}s, max {lat['max']:.2f}s")
             rows.append(f"<tr><td>{name}</td><td>http</td><td class='{cls}'>{status}</td>"
                         f"<td>{html.escape(detail)}</td></tr>")
-    now = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
+    now_utc = datetime.now(timezone.utc)
+    kst = now_utc.astimezone(timezone(timedelta(hours=9)))
+    ist = now_utc.astimezone(timezone(timedelta(hours=5, minutes=30)))
+    now = (f"한국시간 {kst.strftime('%Y-%m-%d %H:%M:%S')} (KST) · "
+           f"인도시간 {ist.strftime('%Y-%m-%d %H:%M:%S')} (IST)")
     return f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>API Status</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
