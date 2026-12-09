@@ -35,3 +35,4 @@ GATEWAY_TOKEN=sk-... python3 api_check.py --config endpoints.json --repeat 10 --
 
 - `[http]` 항목: 성공률과 지연 시간 분포로 서비스 가용성을 판단합니다.
 - `[stream]` 항목: 규칙별 PASS/FAIL이 표시됩니다. FAIL이면 `missing:` 줄에 누락된 이벤트가 나옵니다. 대표적으로 output_item.added 없이 delta만 보내는 게이트웨이는 Codex 같은 엄격한 클라이언트에서 최종 답변이 비게 됩니다.
+자동 배포 연결 확인 (2026-12-09)
